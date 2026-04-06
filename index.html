@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naseema Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0a0f1c;color:white;scroll-behavior:smooth}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 8%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+nav h1{
+  font-size:26px;
+  font-weight:700;
+  color:#38bdf8;
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{color:#38bdf8}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+}
+
+.hero-text{
+  max-width:500px;
+  animation:fadeLeft 1.5s ease;
+}
+
+.hero-text h2{
+  font-size:2.8rem;
+}
+
+.hero-text p{
+  margin-top:15px;
+  color:#94a3b8;
+}
+
+.hero-img{
+  position:relative;
+  animation:fadeRight 1.5s ease;
+}
+
+.hero-img img{
+  width:300px;
+  border-radius:50%;
+}
+
+.hero-img::before{
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  background:linear-gradient(45deg,#38bdf8,#6366f1);
+  border-radius:50%;
+  filter:blur(80px);
+  animation:float 4s infinite ease-in-out;
+}
+
+/* SKILLS */
+section{
+  padding:80px 8%;
+}
+
+h2{text-align:center;margin-bottom:40px}
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.skills.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.skills span{
+  background:#1e293b;
+  margin:10px;
+  padding:12px 20px;
+  border-radius:25px;
+  transition:0.3s;
+}
+
+.skills span:hover{
+  background:#38bdf8;
+  color:black;
+  transform:scale(1.1);
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:15px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ANIMATIONS */
+@keyframes fadeLeft{
+  from{opacity:0;transform:translateX(-50px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes fadeRight{
+  from{opacity:0;transform:translateX(50px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center}
+  .hero-img{margin-top:30px}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Naseema Shaik</h1>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>Hello, I'm Naseema</h2>
+    <p>
+      Passionate Computer Science student with strong skills in Full Stack Development, MERN stack, and problem solving. Seeking opportunities to build impactful software.
+    </p>
+  </div>
+
+  <div class="hero-img">
+    <img src="https://i.pravatar.cc/300" alt="profile">
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills" id="skillsBox">
+    <span>Java</span>
+    <span>C/C++</span>
+    <span>Python</span>
+    <span>JavaScript</span>
+    <span>React</span>
+    <span>MongoDB</span>
+    <span>MySQL</span>
+    <span>Git</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Brick Breaker Game</h3>
+      <p>Interactive browser game using JS animations.</p>
+    </div>
+    <div class="card">
+      <h3>Event Management System</h3>
+      <p>MERN stack full web application.</p>
+    </div>
+    <div class="card">
+      <h3>Online Book Store</h3>
+      <p>Full stack CRUD + authentication project.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const skills = document.getElementById('skillsBox');
+
+window.addEventListener('scroll',()=>{
+  const top = skills.getBoundingClientRect().top;
+  if(top < window.innerHeight - 100){
+    skills.classList.add('show');
+  }
+});
+</script>
+
+</body>
+</html>
